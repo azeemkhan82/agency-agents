@@ -125,7 +125,7 @@ parallel_jobs_default() {
 check_integrations() {
   if [[ ! -d "$INTEGRATIONS" ]]; then
     err "integrations/ not found. Run ./scripts/convert.sh first."
-    exit 1
+    return 1
   fi
 }
 
@@ -336,6 +336,7 @@ install_copilot() {
 }
 
 install_antigravity() {
+  check_integrations || return 1
   local src="$INTEGRATIONS/antigravity"
   local dest="${HOME}/.gemini/antigravity/skills"
   local count=0
@@ -352,6 +353,7 @@ install_antigravity() {
 }
 
 install_gemini_cli() {
+  check_integrations || return 1
   local src="$INTEGRATIONS/gemini-cli"
   local dest="${HOME}/.gemini/extensions/agency-agents"
   local count=0
@@ -373,6 +375,7 @@ install_gemini_cli() {
 }
 
 install_opencode() {
+  check_integrations || return 1
   local src="$INTEGRATIONS/opencode/agents"
   local dest="${PWD}/.opencode/agents"
   local count=0
@@ -387,6 +390,7 @@ install_opencode() {
 }
 
 install_openclaw() {
+  check_integrations || return 1
   local src="$INTEGRATIONS/openclaw"
   local dest="${HOME}/.openclaw/agency-agents"
   local count=0
@@ -412,6 +416,7 @@ install_openclaw() {
 }
 
 install_cursor() {
+  check_integrations || return 1
   local src="$INTEGRATIONS/cursor/rules"
   local dest="${PWD}/.cursor/rules"
   local count=0
@@ -426,6 +431,7 @@ install_cursor() {
 }
 
 install_aider() {
+  check_integrations || return 1
   local src="$INTEGRATIONS/aider/CONVENTIONS.md"
   local dest="${PWD}/CONVENTIONS.md"
   [[ -f "$src" ]] || { err "integrations/aider/CONVENTIONS.md missing. Run convert.sh first."; return 1; }
@@ -439,6 +445,7 @@ install_aider() {
 }
 
 install_windsurf() {
+  check_integrations || return 1
   local src="$INTEGRATIONS/windsurf/.windsurfrules"
   local dest="${PWD}/.windsurfrules"
   [[ -f "$src" ]] || { err "integrations/windsurf/.windsurfrules missing. Run convert.sh first."; return 1; }
@@ -452,6 +459,7 @@ install_windsurf() {
 }
 
 install_qwen() {
+  check_integrations || return 1
   local src="$INTEGRATIONS/qwen/agents"
   local dest="${PWD}/.qwen/agents"
   local count=0
@@ -472,6 +480,7 @@ install_qwen() {
 }
 
 install_kimi() {
+  check_integrations || return 1
   local src="$INTEGRATIONS/kimi"
   local dest="${HOME}/.config/kimi/agents"
   local count=0
@@ -530,8 +539,6 @@ main() {
       *)                 err "Unknown option: $1"; usage ;;
     esac
   done
-
-  check_integrations
 
   # Validate explicit tool
   if [[ "$tool" != "all" ]]; then
